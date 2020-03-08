@@ -153,7 +153,7 @@ public func query(key: String, value: String?) -> Endpoint
 Append `item`.
 
 ``` swift
-public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConvertible
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvertible
 ```
 
 ## wrap(\_:)
@@ -161,5 +161,5 @@ public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConve
 Append `item`.
 
 ``` swift
-public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvertible
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConvertible
 ```
