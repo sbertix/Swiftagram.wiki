@@ -12,15 +12,55 @@
 
 [`Endpoint.Archive`](Endpoint_Archive), [`Endpoint.Direct`](Endpoint_Direct), [`Endpoint.Feed`](Endpoint_Feed), [`Endpoint.Friendship`](Endpoint_Friendship), [`Endpoint.Method`](Endpoint_Method), [`Endpoint.User`](Endpoint_User)
 
-## Properties
+## Enumeration Cases
 
-## base
+## default
 
-The base endpoint.
+Automatic. `.post` when a body is set, `.get` otherwise.
 
 ``` swift
-let base = Endpoint.version1.friendships.defaultHeaderFields()
+case default
 ```
+
+## get
+
+GET.
+
+``` swift
+case get
+```
+
+## post
+
+POST.
+
+``` swift
+case post
+```
+
+## Initializers
+
+## init(components:)
+
+Init.
+
+``` swift
+public init(components: [String])
+```
+
+  - parameter components: A `Collection` of `String`s, forming a valid `https` address, when joined together using `/`.
+
+## init(url:)
+
+Init.
+
+``` swift
+public init(url: URL)
+```
+
+  - parameter url: A `URL`.
+
+## Properties
 
 ## base
 
@@ -43,6 +83,14 @@ let base = Endpoint.version1.archive.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
+let base = Endpoint.version1.users.defaultHeaderFields()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
 let base = Endpoint.version1.direct_v2.defaultHeaderFields()
 ```
 
@@ -51,7 +99,7 @@ let base = Endpoint.version1.direct_v2.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.users.defaultHeaderFields()
+let base = Endpoint.version1.friendships.defaultHeaderFields()
 ```
 
 ## followedStories
@@ -62,12 +110,28 @@ Stories tray.
 let followedStories = base.reels_tray
 ```
 
+## generic
+
+An `Endpoint` pointing to the Instagram homepage.
+
+``` swift
+var generic: Endpoint
+```
+
 ## likes
 
 Liked media.
 
 ``` swift
 let likes = base.liked
+```
+
+## request
+
+Compute the `URLRequest`.
+
+``` swift
+var request: URLRequest?
 ```
 
 ## stories
@@ -94,6 +158,22 @@ Timeline.
 let timeline = base.timeline
 ```
 
+## version1
+
+An `Endpoint` pointing to `api/v1`.
+
+``` swift
+var version1: Endpoint
+```
+
+## version2
+
+An `Endpoint`pointing to `api/v2`.
+
+``` swift
+var version2: Endpoint
+```
+
 ## Methods
 
 ## all(matching:)
@@ -105,6 +185,30 @@ public static func all(matching query: String) -> Endpoint
 ```
 
   - parameter query: A `String` holding reference to a valid user query.
+
+## body(\_:)
+
+Append `body`. Empty `self.body` if `nil`.
+
+``` swift
+public func body(_ body: [String: String]?) -> Endpoint
+```
+
+## body(key:value:)
+
+Append to `body`.
+
+``` swift
+public func body(key: String, value: String?) -> Endpoint
+```
+
+## defaultHeaderFields()
+
+Append default `headerFields`.
+
+``` swift
+public func defaultHeaderFields() -> Endpoint
+```
 
 ## followed(by:)
 
@@ -140,6 +244,24 @@ public static func friendship(with identifier: String) -> Endpoint
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
 
+## headerFields(\_:)
+
+Append `headerFields`. Empty `self.headerFields` if `nil`.
+
+``` swift
+public func headerFields(_ headerFields: [String: String]?) -> Endpoint
+```
+
+## method(\_:)
+
+Set `method`.
+
+``` swift
+public func method(_ method: Method) -> Endpoint
+```
+
+  - parameter method: A `Method` value.
+
 ## posts(by:)
 
 All posts for user matching `identifier`.
@@ -159,6 +281,32 @@ public static func posts(including identifier: String) -> Endpoint
 ```
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
+
+## query(\_:)
+
+Append `queries`. Empty `self.queries` if `nil`.
+
+``` swift
+public func query(_ queries: [String: String]?) -> Endpoint
+```
+
+## query(key:value:)
+
+Append to `queries`.
+
+``` swift
+public func query(key: String, value: String?) -> Endpoint
+```
+
+## resolve(using:)
+
+Resolve starting from a given `body`.
+
+``` swift
+internal func resolve(using body: Data?) -> String
+```
+
+  - parameter body: An optional `Data` holding the body of the request.
 
 ## stories(by:)
 
@@ -199,3 +347,19 @@ public static func thread(matching identifier: String) -> Endpoint
 ```
 
   - parameter identifier: A `String` holding reference to a valid thread identifier.
+
+## wrap(\_:)
+
+Append `item`.
+
+``` swift
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConvertible
+```
+
+## wrap(\_:)
+
+Append `item`.
+
+``` swift
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvertible
+```
