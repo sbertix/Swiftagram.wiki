@@ -3,7 +3,7 @@
 A `struct` holding reference to a specific `Request`.
 
 ``` swift
-struct Task: Hashable
+final class Task: Hashable
 ```
 
 ## Inheritance

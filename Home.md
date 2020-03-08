@@ -13,6 +13,8 @@
   - [KeychainStorage](KeychainStorage)
   - [Request](Request)
   - [Request.Error](Request_Error)
+  - [Request.RequestSubscription](Request_RequestSubscription)
+  - [Request.RequestSubscription.RequestPublisher](Request_RequestSubscription_RequestPublisher)
   - [Requester](Requester)
   - [Requester.Task](Requester_Task)
   - [Response](Response)

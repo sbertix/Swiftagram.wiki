@@ -8,7 +8,39 @@ public final class Request
 
 ## Nested Types
 
-[`Request.Error`](Request_Error)
+[`Request.Error`](Request_Error), [`Request.RequestSubscription.RequestPublisher`](Request_RequestSubscription_RequestPublisher), [`Request.RequestSubscription`](Request_RequestSubscription)
+
+## Nested Type Aliases
+
+## Failure
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Fail to any `Error`.
+
+``` swift
+public typealias Failure = Error
+```
+
+</dd>
+</dl>
+
+## Output
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Output a `Response` item.
+
+``` swift
+public typealias Output = Response
+```
+
+</dd>
+</dl>
 
 ## Enumeration Cases
 
@@ -40,6 +72,44 @@ public init(_ endpoint: Endpoint, through requester: Requester = .default)
 
   - parameter endpoint: A valid `Endpoint`.
 
+## init(request:)
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Init.
+
+``` swift
+public init(request: Request)
+```
+
+  - parameter request: A valid `Request`.
+
+</dd>
+</dl>
+
+## init(request:subscriber:)
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Init.
+
+``` swift
+public init(request: Request, subscriber: Subscriber)
+```
+
+  - parameter request: A valid `Request`.
+
+<!-- end list -->
+
+  - parameter subscriber: The `Subscriber`.
+
+</dd>
+</dl>
+
 ## Properties
 
 ## endpoint
@@ -49,6 +119,51 @@ The current endpoint.
 ``` swift
 var endpoint: Endpoint
 ```
+
+## request
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+A valid `Request`.
+
+``` swift
+var request: Request
+```
+
+</dd>
+</dl>
+
+## subscriber
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+A `Subscriber`.
+
+``` swift
+var subscriber: Subscriber?
+```
+
+</dd>
+</dl>
+
+## task
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+A `Requester.Task`.
+
+``` swift
+var task: Requester.Task?
+```
+
+</dd>
+</dl>
 
 ## Methods
 
@@ -61,6 +176,21 @@ public func authenticating(with response: Secret) -> Request
 ```
 
   - parameter response: An `Secret`.
+
+## cancel()
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Cancel.
+
+``` swift
+public func cancel()
+```
+
+</dd>
+</dl>
 
 ## onComplete(\_:)
 
@@ -95,6 +225,53 @@ public func onCompleteString(encoding: String.Encoding = .utf8, _ onComplete: @e
 <!-- end list -->
 
   - parameter encoding: A `String.Encoding`. Defaults to `.utf8`.
+
+## receive(subscriber:)
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Receive the `Subscriber`.
+
+``` swift
+public func receive<S>(subscriber: S) where S: Subscriber, Failure == S.Failure, Output == S.Input
+```
+
+  - parameter subscriber: A valid `Subscriber`.
+
+</dd>
+</dl>
+
+## request(\_:)
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Request. The default implementation does nothing.
+
+``` swift
+public func request(_ demand: Subscribers.Demand)
+```
+
+</dd>
+</dl>
+
+## responsePublisher()
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Return a `Response` publisher.
+
+``` swift
+func responsePublisher() -> RequestPublisher
+```
+
+</dd>
+</dl>
 
 ## resume()
 

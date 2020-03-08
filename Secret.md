@@ -53,13 +53,13 @@ let identifier: Data
 ## store(in:)
 
 ``` swift
-@discardableResult public func store<S: Storage>(in storage: S) -> Secret
+@discardableResult public func store(in storage: Storage) -> Secret
 ```
 
 ## store(in:)
 
 ``` swift
-@discardableResult public func store(in storage: Storage) -> Secret
+@discardableResult public func store<S: Storage>(in storage: S) -> Secret
 ```
 
 ## stored(with:in:)
