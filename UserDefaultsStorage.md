@@ -1,12 +1,12 @@
 # UserDefaultsStorage
 
-A `struct` holding reference to all `Authentication.Response`s stored in the `UserDefaults`.
+A `struct` holding reference to all `Secret`s stored in the `UserDefaults`.
 
 ``` swift
 public struct UserDefaultsStorage: Storage
 ```
 
-> Warning: `UserDefaults` are not safe for storing `Authentication.Response`s. **DO NOT USE THIS IN PRODUCTION**.
+> Warning: `UserDefaults` are not safe for storing `Secret`s. **DO NOT USE THIS IN PRODUCTION**.
 
 > Note: ` KeychainStorage` is the encoded and ready-to-use alternative to `UserDefaultsStorage`. Add https://github.com/evgenyneu/keychain-swift to your dependencies and import it to start using it.
 
@@ -30,42 +30,42 @@ public init(userDefaults: UserDefaults = .standard)
 
 ## all()
 
-Return all `Authentication.Response`s stored in the  user defaults.
+Return all `Secret`s stored in the  user defaults.
 
 ``` swift
-public func all() -> [Authentication.Response]
+public func all() -> [Secret]
 ```
 
 ### Returns
 
-An `Array` of `Authentication.Response`s stored in the `userDefaults`.
+An `Array` of `Secret`s stored in the `userDefaults`.
 
 ## find(matching:)
 
-Find an `Authentication.Response` stored in the user defaults.
+Find a `Secret` stored in the user defaults.
 
 ``` swift
-public func find(matching identifier: String) -> Authentication.Response?
+public func find(matching identifier: String) -> Secret?
 ```
 
-> Note: Use `Authentication.Response.stored` to access it.
+> Note: Use `Secret.stored` to access it.
 
 ### Returns
 
-A `Response` or `nil` if no response could be found.
+A `Secret` or `nil` if no response could be found.
 
 ## remove(matching:)
 
 ``` swift
-@discardableResult public func remove(matching identifier: String) -> Authentication.Response?
+@discardableResult public func remove(matching identifier: String) -> Secret?
 ```
 
 ## store(\_:)
 
-Store an `Authentication.Response` in the user defaults.
+Store a `Secret` in the user defaults.
 
 ``` swift
-public func store(_ response: Authentication.Response)
+public func store(_ response: Secret)
 ```
 
-> Note: Prefer `Authentication.Response.store` to access it.
+> Note: Prefer `Secret.store` to access it.

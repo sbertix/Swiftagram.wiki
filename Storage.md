@@ -1,12 +1,12 @@
 # Storage
 
-A `protocol` describing a form of `Storage` for `Authentication.Response`s.
+A `protocol` describing a form of `Storage` for `Secret`s.
 
 ``` swift
 public protocol Storage
 ```
 
-> Warning: `Authentication.Response`s contain sensitive information: avoid storing them unencrypted.
+> Warning: `Secret`s contain sensitive information: avoid storing them unencrypted.
 
 ## Conforming Types
 
@@ -16,39 +16,39 @@ public protocol Storage
 
 ## all()
 
-Return all `Authentication.Response`s stored in all elements.
+Return all `Secret`s stored in all elements.
 
 ``` swift
-public func all() -> [Authentication.Response]
+public func all() -> [Secret]
 ```
 
 ### Returns
 
-An `Array` of `Authentication.Response`s stored in `self`.
+An `Array` of `Secret`s stored in `self`.
 
 ## find(matching:)
 
-Find the first `Authentication.Response` stored in one of the elements.
+Find the first `Secret` stored in one of the elements.
 
 ``` swift
-public func find(matching identifier: String) -> Authentication.Response?
+public func find(matching identifier: String) -> Secret?
 ```
 
-> Note: Prefer `Authentication.Response.stored` to access it.
+> Note: Prefer `Secret.stored` to access it.
 
 ### Returns
 
-A `Response` or `nil` if no response could be found.
+A `Secret` or `nil` if no response could be found.
 
 ## remove(matching:)
 
 ``` swift
-@discardableResult public func remove(matching identifier: String) -> Authentication.Response?
+@discardableResult public func remove(matching identifier: String) -> Secret?
 ```
 
 ## removeAll()
 
-Delete all cached `Authentication.Response`s.
+Delete all cached `Secret`s.
 
 ``` swift
 func removeAll()
@@ -56,10 +56,10 @@ func removeAll()
 
 ## store(\_:)
 
-Store an `Authentication.Response` in all elements.
+Store a `Secret` in all elements.
 
 ``` swift
-public func store(_ response: Authentication.Response)
+public func store(_ response: Secret)
 ```
 
-> Note: Prefer `Authentication.Response.store` to access it.
+> Note: Prefer `Secret.store` to access it.

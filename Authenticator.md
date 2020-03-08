@@ -1,6 +1,6 @@
 # Authenticator
 
-A `protocol` describing a form of fetching `Authentication.Response`s.
+A `protocol` describing a form of fetching `Secret`s.
 
 ``` swift
 public protocol Authenticator
@@ -9,13 +9,3 @@ public protocol Authenticator
 ## Conforming Types
 
 [`BasicAuthenticator`](BasicAuthenticator)
-
-## Requirements
-
-## AuthenticatorError
-
-An `enum` describing `Authentictor` specific `Error`s.
-
-``` swift
-public enum AuthenticatorError
-```

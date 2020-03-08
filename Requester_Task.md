@@ -3,7 +3,7 @@
 A `struct` holding reference to a specific `Request`.
 
 ``` swift
-public struct Task: Hashable
+struct Task: Hashable
 ```
 
 ## Inheritance
@@ -22,14 +22,6 @@ public typealias Response<Type> = (data: Type, response: HTTPURLResponse?)
 
 ## Initializers
 
-## init(configuration:)
-
-Init.
-
-``` swift
-public init(configuration: URLSessionConfiguration = .default)
-```
-
 ## init(request:)
 
 Init.
@@ -42,20 +34,12 @@ public init(request: Request)
 
 ## Properties
 
-## \`default\`
+## identifier
 
-A shared instance of `Requester` using `URLSession.shared`.
-
-``` swift
-let `default` = Requester()
-```
-
-## configuration
-
-A `URLSessionConfiguration`.
+A `String` representing the current `hashValue`.
 
 ``` swift
-var configuration: URLSessionConfiguration
+var identifier: String = UUID().uuidString
 ```
 
 ## request
@@ -64,14 +48,6 @@ An associated `Request`.
 
 ``` swift
 var request: Request
-```
-
-## session
-
-A `URLSession` to use for requests. Defaults to `.shared`.
-
-``` swift
-var session: URLSession
 ```
 
 ## startedAt

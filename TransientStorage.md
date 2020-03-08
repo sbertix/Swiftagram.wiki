@@ -1,12 +1,12 @@
 # TransientStorage
 
-A `struct` holding reference to all transient `Authentication.Response`s.
+A `struct` holding reference to all transient `Secret`s.
 
 ``` swift
 public struct TransientStorage: Storage
 ```
 
-> Note: Use when only dealing with one-shot `Authentication.Response`s.
+> Note: Use when only dealing with one-shot `Secret`s.
 
 ## Inheritance
 
@@ -29,7 +29,7 @@ public init()
 The implementation does nothing.
 
 ``` swift
-public func all() -> [Authentication.Response]
+public func all() -> [Secret]
 ```
 
 ### Returns
@@ -41,7 +41,7 @@ An empty `Array`.
 The implementation does nothing.
 
 ``` swift
-public func find(matching identifier: String) -> Authentication.Response?
+public func find(matching identifier: String) -> Secret?
 ```
 
 ### Returns
@@ -51,7 +51,7 @@ public func find(matching identifier: String) -> Authentication.Response?
 ## remove(matching:)
 
 ``` swift
-@discardableResult public func remove(matching identifier: String) -> Authentication.Response?
+@discardableResult public func remove(matching identifier: String) -> Secret?
 ```
 
 ## store(\_:)
@@ -59,5 +59,5 @@ public func find(matching identifier: String) -> Authentication.Response?
 The implementation does nothing.
 
 ``` swift
-public func store(_ response: Authentication.Response)
+public func store(_ response: Secret)
 ```

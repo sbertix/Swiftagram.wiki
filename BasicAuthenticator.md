@@ -6,6 +6,8 @@ A `class` describing an `Authenticator` using `username` and `password`.
 public final class BasicAuthenticator<Storage: Swiftagram.Storage>: Authenticator
 ```
 
+## Usage
+
 ``` swift
 /// A strong reference to a 2FA object.
 var twoFactor: TwoFactor? {
@@ -75,7 +77,7 @@ var password: String
 
 ## storage
 
-A `Storage` instance used to store `Authentication.Response`s.
+A `Storage` instance used to store `Secret`s.
 
 ``` swift
 var storage: Storage
@@ -104,13 +106,13 @@ var username: String
 
 ## authenticate(\_:)
 
-Return an `Authentication.Response` and store it in `storage`.
+Return a `Secret` and store it in `storage`.
 
 ``` swift
-public func authenticate(_ onChange: @escaping (Result<Authentication.Response, Swift.Error>) -> Void)
+public func authenticate(_ onChange: @escaping (Result<Secret, Swift.Error>) -> Void)
 ```
 
-  - parameter onChange: A block providing an `Authentication.Response`.
+  - parameter onChange: A block providing a `Secret`.
 
 ## userAgent(\_:)
 

@@ -1,6 +1,6 @@
 # KeychainStorage
 
-A `struct` holding reference to all `Authentication.Response`s stored in the keychain.
+A `struct` holding reference to all `Secret`s stored in the keychain.
 
 ``` swift
 public struct KeychainStorage: Storage
@@ -36,7 +36,7 @@ let prefix: String
 
 ## synchronizable
 
-A `Bool` identifying whether the `Authentication.Response`s should be synchronized through iCloud. Defaults to `false`.
+A `Bool` identifying whether the `Secret`s should be synchronized through iCloud. Defaults to `false`.
 
 ``` swift
 let synchronizable: Bool
@@ -46,42 +46,42 @@ let synchronizable: Bool
 
 ## all()
 
-Return all `Authentication.Response`s stored in the `keychain`.
+Return all `Secret`s stored in the `keychain`.
 
 ``` swift
-public func all() -> [Authentication.Response]
+public func all() -> [Secret]
 ```
 
 ### Returns
 
-An `Array` of `Authentication.Response`s stored in the `keychain`.
+An `Array` of `Secret`s stored in the `keychain`.
 
 ## find(matching:)
 
-Find an `Authentication.Response` stored in the keychain.
+Find a `Secret` stored in the keychain.
 
 ``` swift
-public func find(matching identifier: String) -> Authentication.Response?
+public func find(matching identifier: String) -> Secret?
 ```
 
-> Note: Use `Authentication.Response.stored` to access it.
+> Note: Use `Secret.stored` to access it.
 
 ### Returns
 
-A `Response` or `nil` if no response could be found.
+A `Secret` or `nil` if no response could be found.
 
 ## remove(matching:)
 
 ``` swift
-@discardableResult public func remove(matching identifier: String) -> Authentication.Response?
+@discardableResult public func remove(matching identifier: String) -> Secret?
 ```
 
 ## store(\_:)
 
-Store an `Authentication.Response` in the keychain.
+Store a `Secret` in the keychain.
 
 ``` swift
-public func store(_ response: Authentication.Response)
+public func store(_ response: Secret)
 ```
 
-> Note: Prefer `Authentication.Response.store` to access it.
+> Note: Prefer `Secret.store` to access it.
