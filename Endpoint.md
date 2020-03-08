@@ -67,7 +67,7 @@ public init(url: URL)
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.feed.defaultHeaderFields()
+let base = Endpoint.version1.archive.defaultHeaderFields()
 ```
 
 ## base
@@ -83,7 +83,7 @@ let base = Endpoint.version1.users.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.friendships.defaultHeaderFields()
+let base = Endpoint.version1.feed.defaultHeaderFields()
 ```
 
 ## base
@@ -91,7 +91,7 @@ let base = Endpoint.version1.friendships.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.archive.defaultHeaderFields()
+let base = Endpoint.version1.friendships.defaultHeaderFields()
 ```
 
 ## base
