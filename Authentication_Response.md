@@ -69,13 +69,13 @@ let identifier: Data
 ## store(in:)
 
 ``` swift
-@discardableResult public func store(in storage: Storage) -> Authentication.Response
+@discardableResult public func store<S: Storage>(in storage: S) -> Authentication.Response
 ```
 
 ## store(in:)
 
 ``` swift
-@discardableResult public func store<S: Storage>(in storage: S) -> Authentication.Response
+@discardableResult public func store(in storage: Storage) -> Authentication.Response
 ```
 
 ## stored(with:in:)
