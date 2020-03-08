@@ -16,6 +16,8 @@
   - [Request.RequestSubscription](Request_RequestSubscription)
   - [Request.RequestSubscription.RequestPublisher](Request_RequestSubscription_RequestPublisher)
   - [Requester](Requester)
+  - [Requester.Configuration](Requester_Configuration)
+  - [Requester.Queue](Requester_Queue)
   - [Requester.Task](Requester_Task)
   - [Response](Response)
   - [Secret](Secret)
