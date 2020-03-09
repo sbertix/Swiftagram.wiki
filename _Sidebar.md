@@ -26,7 +26,7 @@
   - [TwoFactor](TwoFactor)
   - [UserDefaultsStorage](UserDefaultsStorage)
   - [Verification](Verification)
-  - [WebView.WebViewAuthenticator](WebView_WebViewAuthenticator)
+  - [WebViewAuthenticator](WebViewAuthenticator)
 
 </details>
 

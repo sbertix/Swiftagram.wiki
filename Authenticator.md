@@ -8,4 +8,4 @@ public protocol Authenticator
 
 ## Conforming Types
 
-[`BasicAuthenticator`](BasicAuthenticator), [`WebView.WebViewAuthenticator`](WebView_WebViewAuthenticator)
+[`BasicAuthenticator`](BasicAuthenticator), [`WebViewAuthenticator`](WebViewAuthenticator)
