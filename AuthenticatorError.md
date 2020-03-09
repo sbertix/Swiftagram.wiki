@@ -52,6 +52,14 @@ Invalid response.
 case invalidResponse
 ```
 
+## invalidURL
+
+Invalid URL.
+
+``` swift
+case invalidURL
+```
+
 ## invalidUsername
 
 Invalid username.
