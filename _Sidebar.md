@@ -22,6 +22,8 @@
   - [Requester.Task](Requester_Task)
   - [Response](Response)
   - [Secret](Secret)
+  - [Secret.Error](Secret_Error)
+  - [Secret.Key](Secret_Key)
   - [TransientStorage](TransientStorage)
   - [TwoFactor](TwoFactor)
   - [UserDefaultsStorage](UserDefaultsStorage)

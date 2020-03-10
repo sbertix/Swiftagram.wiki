@@ -10,7 +10,55 @@ public struct Secret: Codable
 
 `Codable`
 
+## Nested Types
+
+[`Secret.Error`](Secret_Error), [`Secret.Key`](Secret_Key)
+
+## Enumeration Cases
+
+## crossSiteRequestForgery
+
+The cross site request forgery token.
+
+``` swift
+case crossSiteRequestForgery
+```
+
+## identifier
+
+The identifier.
+
+``` swift
+case identifier
+```
+
+## invalidCookie
+
+A decoding error.
+
+``` swift
+case invalidCookie
+```
+
+## session
+
+The session.
+
+``` swift
+case session
+```
+
 ## Initializers
+
+## init(from:)
+
+Decoding.
+
+``` swift
+public init(from decoder: Decoder) throws
+```
+
+  - parameter encoder: A `Decoder`.
 
 ## init(identifier:crossSiteRequestForgery:session:)
 
@@ -37,7 +85,7 @@ public init(identifier: HTTPCookie, crossSiteRequestForgery: HTTPCookie, session
 A `String` representing the logged in user identifier.
 
 ``` swift
-let id: String
+var id: String
 ```
 
 ## identifier
@@ -45,21 +93,31 @@ let id: String
 A `HTTPCookie` representing the logged in user identifier.
 
 ``` swift
-let identifier: Data
+let identifier: HTTPCookie
 ```
 
 ## Methods
 
-## store(in:)
+## encode(to:)
+
+Encoding.
 
 ``` swift
-@discardableResult public func store(in storage: Storage) -> Secret
+public func encode(to encoder: Encoder) throws
 ```
+
+  - parameter encoder: An `Encoder`.
 
 ## store(in:)
 
 ``` swift
 @discardableResult public func store<S: Storage>(in storage: S) -> Secret
+```
+
+## store(in:)
+
+``` swift
+@discardableResult public func store(in storage: Storage) -> Secret
 ```
 
 ## stored(with:in:)
