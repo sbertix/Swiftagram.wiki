@@ -62,22 +62,6 @@ public init(_ object: Any)
 
 ## Properties
 
-## any
-
-`Any`.
-
-``` swift
-var any: Any
-```
-
-## array
-
-`[DynamicResponse]` if `.array` or `nil`.
-
-``` swift
-var array: [Response]?
-```
-
 ## beautifiedDescription
 
 Returned a beautified description.
@@ -86,50 +70,68 @@ Returned a beautified description.
 var beautifiedDescription: String
 ```
 
-## bool
+## Methods
+
+## any()
+
+`Any`.
+
+``` swift
+public func any() -> Any
+```
+
+## array()
+
+`[DynamicResponse]` if `.array` or `nil`.
+
+``` swift
+public func array() -> [Response]?
+```
+
+## bool()
 
 `Bool` if  `.bool`, `.int`, `.string` or `nil`.
 
 ``` swift
-var bool: Bool?
+public func bool() -> Bool?
 ```
 
-## dictionary
+## dictionary()
 
 `[String: DynamicResponse]` if `.dictionary` or `nil`.
 
 ``` swift
-var dictionary: [String: Response]?
+public func dictionary() -> [String: Response]?
 ```
 
-## double
+## double()
 
 `Double` if `.double`, `.int` or `nil`.
 
 ``` swift
-var double: Double?
+public func double() -> Double?
 ```
 
-## int
+## int()
 
 `Int` if `.int` or `nil`.
 
 ``` swift
-var int: Int?
+public func int() -> Int?
 ```
 
-## string
+## string()
 
 `String` if `.string`, `.url` or `nil`.
 
 ``` swift
-var string: String?
+public func string() -> String?
 ```
 
-## url
+## url()
 
 `URL` if `.url` or `nil`.
 
 ``` swift
-var url: URL?
+public func url() -> URL?
 ```
