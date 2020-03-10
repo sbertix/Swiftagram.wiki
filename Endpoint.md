@@ -67,6 +67,14 @@ public init(url: URL)
 The base endpoint.
 
 ``` swift
+let base = Endpoint.version1.archive.defaultHeaderFields()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
 let base = Endpoint.version1.feed.defaultHeaderFields()
 ```
 
@@ -84,14 +92,6 @@ The base endpoint.
 
 ``` swift
 let base = Endpoint.version1.friendships.defaultHeaderFields()
-```
-
-## base
-
-The base endpoint.
-
-``` swift
-let base = Endpoint.version1.archive.defaultHeaderFields()
 ```
 
 ## base
@@ -353,7 +353,7 @@ public static func thread(matching identifier: String) -> Endpoint
 Append `item`.
 
 ``` swift
-public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConvertible
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvertible
 ```
 
 ## wrap(\_:)
@@ -361,5 +361,5 @@ public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConve
 Append `item`.
 
 ``` swift
-public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvertible
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConvertible
 ```

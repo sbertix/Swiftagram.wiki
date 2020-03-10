@@ -111,13 +111,13 @@ public func encode(to encoder: Encoder) throws
 ## store(in:)
 
 ``` swift
-@discardableResult public func store(in storage: Storage) -> Secret
+@discardableResult public func store<S: Storage>(in storage: S) -> Secret
 ```
 
 ## store(in:)
 
 ``` swift
-@discardableResult public func store<S: Storage>(in storage: S) -> Secret
+@discardableResult public func store(in storage: Storage) -> Secret
 ```
 
 ## stored(with:in:)
