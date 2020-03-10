@@ -1,5 +1,7 @@
 # Response
 
+An `enum` holding reference to possible `JSON` objects.
+
 ``` swift
 @dynamicMemberLookup public enum Response
 ```
