@@ -50,9 +50,15 @@ public func find(matching identifier: String) -> Secret?
 
 ## remove(matching:)
 
+The implementation does nothing.
+
 ``` swift
 @discardableResult public func remove(matching identifier: String) -> Secret?
 ```
+
+### Returns
+
+`nil`.
 
 ## store(\_:)
 

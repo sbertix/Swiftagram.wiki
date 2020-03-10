@@ -48,7 +48,9 @@ Init.
 public init(components: [String])
 ```
 
-  - parameter components: A `Collection` of `String`s, forming a valid `https` address, when joined together using `/`.
+### Parameters
+
+  - components: A `Collection` of `String`s, forming a valid `https` address, when joined together using `/`.
 
 ## init(url:)
 
@@ -67,7 +69,7 @@ public init(url: URL)
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.direct_v2.defaultHeaderFields()
+let base = Endpoint.version1.archive.defaultHeaderFields()
 ```
 
 ## base
@@ -75,7 +77,15 @@ let base = Endpoint.version1.direct_v2.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.friendships.defaultHeaderFields()
+let base = Endpoint.version1.feed.defaultHeaderFields()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
+let base = Endpoint.version1.direct_v2.defaultHeaderFields()
 ```
 
 ## base
@@ -91,15 +101,7 @@ let base = Endpoint.version1.users.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.archive.defaultHeaderFields()
-```
-
-## base
-
-The base endpoint.
-
-``` swift
-let base = Endpoint.version1.feed.defaultHeaderFields()
+let base = Endpoint.version1.friendships.defaultHeaderFields()
 ```
 
 ## followedStories

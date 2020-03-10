@@ -4,6 +4,8 @@
 <dt><code>canImport(Combine)</code></dt>
 <dd>
 
+A `class` defining a new `Subscription` specific for `Response`s coming from `Request`s.
+
 ``` swift
 @available(OSX 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *) public final class RequestSubscription<Subscriber: Combine.Subscriber>: Subscription where Subscriber.Input == Response, Subscriber.Failure == Error
 ```
@@ -33,11 +35,10 @@ Init.
 public init(request: Request, subscriber: Subscriber)
 ```
 
-  - parameter request: A valid `Request`.
+### Parameters
 
-<!-- end list -->
-
-  - parameter subscriber: The `Subscriber`.
+  - request: A valid `Request`.
+  - subscriber: The `Subscriber`.
 
 </dd>
 </dl>

@@ -70,7 +70,10 @@ Init.
 public init(_ endpoint: Endpoint, through requester: Requester = .default)
 ```
 
-  - parameter endpoint: A valid `Endpoint`.
+### Parameters
+
+  - endpoint: A valid `Endpoint`.
+  - requester: A valid `Requester`. Defaults to `.default`.
 
 ## init(request:)
 
@@ -101,11 +104,10 @@ Init.
 public init(request: Request, subscriber: Subscriber)
 ```
 
-  - parameter request: A valid `Request`.
+### Parameters
 
-<!-- end list -->
-
-  - parameter subscriber: The `Subscriber`.
+  - request: A valid `Request`.
+  - subscriber: The `Subscriber`.
 
 </dd>
 </dl>
@@ -175,7 +177,7 @@ Authenticate `self` through the authentication `response`.
 public func authenticating(with response: Secret) -> Request
 ```
 
-  - parameter response: An `Secret`.
+  - parameter response: A `Secret`.
 
 ## cancel()
 
@@ -220,11 +222,10 @@ Add completion block.
 public func onCompleteString(encoding: String.Encoding = .utf8, _ onComplete: @escaping (Result<Requester.Task.Response<String>, Swift.Error>) -> Void) -> Request
 ```
 
-  - parameter onComplete: A block accepting `Result<String, Error>`.
+### Parameters
 
-<!-- end list -->
-
-  - parameter encoding: A `String.Encoding`. Defaults to `.utf8`.
+  - encoding: A `String.Encoding`. Defaults to `.utf8`.
+  - onComplete: A block accepting `Result<String, Error>`.
 
 ## receive(subscriber:)
 
@@ -274,6 +275,8 @@ func responsePublisher() -> RequestPublisher
 </dl>
 
 ## resume()
+
+Create a new `Requester.Task` and start fetching data.
 
 ``` swift
 @discardableResult public func resume() -> Requester.Task

@@ -4,8 +4,38 @@
 <dt><code>canImport(WebKit)</code></dt>
 <dd>
 
+A `class` describing an `Authenticator` relying on a `WKWebView` to fetch cookies.
+
 ``` swift
 @available(iOS 11.0, macOS 10.13, *) public final class WebViewAuthenticator<Storage: Swiftagram.Storage>: Authenticator
+```
+
+## Usage
+
+``` swift
+class LoginViewController: UIViewController {
+    /// The web view.
+    var webView: WKWebView? {
+        didSet {
+            guard let webView = webView else { return }
+            webView.frame = view.frame
+            view.addSubview(webView)
+        }
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // Authenticate.
+        WebViewAuthenticator { self.webView = $0 }
+            .authenticate {
+                switch $0 {
+                case .failure(let error): print(error.localizedDescription)
+                case .success: print("Logged in")
+                }
+            }
+    }
+}
 ```
 
 </dd>
@@ -29,11 +59,10 @@ Init.
 public init(storage: Storage, webView: @escaping (WKWebView) -> Void)
 ```
 
-  - parameter storage: A concrete `Storage` value.
+### Parameters
 
-<!-- end list -->
-
-  - parameter webView: A block outputing a configured `WKWebView`.
+  - storage: A concrete `Storage` value.
+  - webView: A block outputing a configured `WKWebView`.
 
 </dd>
 </dl>

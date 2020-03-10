@@ -42,9 +42,15 @@ A `Secret` or `nil` if no response could be found.
 
 ## remove(matching:)
 
+Delete a `Secret` from all elements, and return the first found.
+
 ``` swift
 @discardableResult public func remove(matching identifier: String) -> Secret?
 ```
+
+### Returns
+
+The removed `Secret` or `nil` if none was found.
 
 ## removeAll()
 

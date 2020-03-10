@@ -55,15 +55,11 @@ Init.
 public init(storage: Storage, username: String, password: String)
 ```
 
-  - parameter storage: A concrete `Storage` value.
+### Parameters
 
-<!-- end list -->
-
-  - parameter username: A `String` representing a valid username.
-
-<!-- end list -->
-
-  - parameter password: A `String` representing a valid password.
+  - storage: A concrete `Storage` value.
+  - username: A `String` representing a valid username.
+  - password: A `String` representing a valid password.
 
 ## Properties
 

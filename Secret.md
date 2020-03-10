@@ -68,15 +68,11 @@ Init.
 public init(identifier: HTTPCookie, crossSiteRequestForgery: HTTPCookie, session: HTTPCookie)
 ```
 
-  - parameter identifier: The `ds_user_id` cookie value.
+### Parameters
 
-<!-- end list -->
-
-  - parameter crossSiteRequestForgery: The `csrftoken` cookie value.
-
-<!-- end list -->
-
-  - parameter session: The `sessionid` cookie value.
+  - identifier: The `ds_user_id` cookie value.
+  - crossSiteRequestForgery: The `csrftoken` cookie value.
+  - session: The `sessionid` cookie value.
 
 ## Properties
 
@@ -110,15 +106,23 @@ public func encode(to encoder: Encoder) throws
 
 ## store(in:)
 
-``` swift
-@discardableResult public func store<S: Storage>(in storage: S) -> Secret
-```
-
-## store(in:)
+Store in `storage`.
 
 ``` swift
 @discardableResult public func store(in storage: Storage) -> Secret
 ```
+
+  - parameter storage: A value conforming to the `Storage` protocol.
+
+## store(in:)
+
+Store in `storage`.
+
+``` swift
+@discardableResult public func store<S: Storage>(in storage: S) -> Secret
+```
+
+  - parameter storage: A concrete-typed value conforming to the `Storage` protocol.
 
 ## stored(with:in:)
 
@@ -128,8 +132,7 @@ Init from `Storage`.
 public static func stored<S: Storage>(with identifier: String, in storage: S) -> Secret?
 ```
 
-  - parameter identifier: The `ds_user_id` cookie value.
+### Parameters
 
-<!-- end list -->
-
-  - parameter storage: A concrete-typed value conforming to the `Storage` protocol.
+  - identifier: The `ds_user_id` cookie value.
+  - storage: A concrete-typed value conforming to the `Storage` protocol.

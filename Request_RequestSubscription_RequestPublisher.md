@@ -4,6 +4,8 @@
 <dt><code>canImport(Combine)</code></dt>
 <dd>
 
+A `struct` defining a new `Publisher` specific for `Response`s coming from`Request`s.
+
 ``` swift
 @available(OSX 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *) public struct RequestPublisher: Publisher
 ```

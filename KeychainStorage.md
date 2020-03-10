@@ -22,7 +22,10 @@ Init.
 public init(prefix: String = "swiftagram", synchronizable: Bool = false)
 ```
 
-  - parameter prefix: A `KeychainSwift` prefix.
+### Parameters
+
+  - prefix: A `KeychainSwift` prefix.
+  - synchronizable: A `Bool` representing whether the `Secret` should be shared through iCloud Keychain or not.
 
 ## Properties
 
@@ -72,9 +75,15 @@ A `Secret` or `nil` if no response could be found.
 
 ## remove(matching:)
 
+Delete a `Secret` in the keychain.
+
 ``` swift
 @discardableResult public func remove(matching identifier: String) -> Secret?
 ```
+
+### Returns
+
+The removed `Secret` or `nil` if none was found.
 
 ## store(\_:)
 
