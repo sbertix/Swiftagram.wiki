@@ -17,10 +17,6 @@ A `class` defining a new `Subscription` specific for `Response`s coming from `En
 
 `Subscription`
 
-## Nested Types
-
-[`EndpointSubscription.EndpointPublisher`](EndpointSubscription_EndpointPublisher)
-
 ## Initializers
 
 ## init(request:subscriber:)
