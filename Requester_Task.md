@@ -1,6 +1,6 @@
 # Requester.Task
 
-A `struct` holding reference to a specific `Request`.
+A `class` holding reference to an endpoint fetching, pausable and cancellable, task.
 
 ``` swift
 final class Task: Hashable
@@ -14,53 +14,91 @@ final class Task: Hashable
 
 ## Response
 
-A `tuple` holding reference to responses.
+The response.
 
 ``` swift
-public typealias Response<Type> = (data: Type, response: HTTPURLResponse?)
+public typealias Response<Data> = (data: Data, response: HTTPURLResponse?)
+```
+
+## Result
+
+The result.
+
+``` swift
+public typealias Result<Data> = Swift.Result<Response<Data>, Swift.Error>
 ```
 
 ## Initializers
 
-## init(request:)
+## init(endpoint:requester:next:)
 
 Init.
 
 ``` swift
-public init(request: Request)
+internal init(endpoint: Endpoint, requester: Requester = .default, next: @escaping (Result<Data>) -> Endpoint?)
 ```
 
-  - parameter request: A valid `Request`.
+### Parameters
+
+  - endpoint: The originating `Endpoint`.
+  - requester: A valid `Requester`. Defaults to `.default`.
+  - next: A block outputting the last response and requesting the following `Endpoint`. `nil` to stop.
 
 ## Properties
 
+## current
+
+The current `Endpoint`.
+
+``` swift
+var current: Endpoint?
+```
+
 ## identifier
 
-A `String` representing the current `hashValue`.
+The task identifier.
 
 ``` swift
-var identifier: String = UUID().uuidString
+var identifier = UUID().uuidString
 ```
 
-## request
+## next
 
-An associated `Request`.
+A block requesting the next `Endpoint`.
 
 ``` swift
-var request: Request
+var next: (Result<Data>) -> Endpoint?
 ```
 
-## startedAt
+## originating
 
-A `Date` indicating when the `Request` was first resumed.
+The originating `Endpoint`.
 
 ``` swift
-var startedAt: Date = .init()
+let originating: Endpoint
+```
+
+## requester
+
+A weak reference to the `Requester`.
+
+``` swift
+var requester: Requester?
+```
+
+## sessionTask
+
+The current `URLSessionDataTask`.
+
+``` swift
+var sessionTask: URLSessionDataTask?
 ```
 
 ## Methods
 
 ## \==(lhs:rhs:)
+
+Conform to equatable.
 
 ``` swift
 public static func ==(lhs: Task, rhs: Task) -> Bool
@@ -68,14 +106,49 @@ public static func ==(lhs: Task, rhs: Task) -> Bool
 
 ## cancel()
 
-Cancel the current request.
+Cancel the current and all future requests.
 
 ``` swift
 public func cancel()
 ```
 
+## fetch(using:configuration:)
+
+Fetch using a given `session`.
+
+``` swift
+internal func fetch(using session: URLSession, configuration: Requester.Configuration)
+```
+
+### Parameters
+
+  - session: A `URLSession`.
+  - configuration: A `Requester.Configuration`.
+
 ## hash(into:)
+
+Conform to hashable.
 
 ``` swift
 public func hash(into hasher: inout Hasher)
 ```
+
+## pause()
+
+Cancel the current request.
+
+``` swift
+public func pause()
+```
+
+## resume()
+
+Fetch the `current` endpoint.
+
+``` swift
+@discardableResult public func resume() -> Bool
+```
+
+### Returns
+
+`true` if there are no active tasks, `Endpoint` was valid and `requester` was not deallocated, `false` otherwise.

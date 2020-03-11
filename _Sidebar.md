@@ -11,13 +11,12 @@
   - [Endpoint.Friendship](Endpoint_Friendship)
   - [Endpoint.Method](Endpoint_Method)
   - [Endpoint.User](Endpoint_User)
+  - [EndpointSubscription](EndpointSubscription)
+  - [EndpointSubscription.EndpointPublisher](EndpointSubscription_EndpointPublisher)
   - [KeychainStorage](KeychainStorage)
-  - [Request](Request)
-  - [Request.Error](Request_Error)
-  - [RequestSubscription](RequestSubscription)
-  - [RequestSubscription.RequestPublisher](RequestSubscription_RequestPublisher)
   - [Requester](Requester)
   - [Requester.Configuration](Requester_Configuration)
+  - [Requester.Error](Requester_Error)
   - [Requester.Queue](Requester_Queue)
   - [Requester.Task](Requester_Task)
   - [Response](Response)
@@ -36,6 +35,7 @@
 <summary>Protocols</summary>
 
   - [Authenticator](Authenticator)
+  - [DataMappable](DataMappable)
   - [Storage](Storage)
 
 </details>

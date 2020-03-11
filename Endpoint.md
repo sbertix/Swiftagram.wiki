@@ -71,15 +71,7 @@ public init(url: URL)
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.direct_v2.defaultHeaderFields()
-```
-
-## base
-
-The base endpoint.
-
-``` swift
-let base = Endpoint.version1.friendships.defaultHeaderFields()
+let base = Endpoint.version1.users.defaultHeaderFields()
 ```
 
 ## base
@@ -95,7 +87,7 @@ let base = Endpoint.version1.archive.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.users.defaultHeaderFields()
+let base = Endpoint.version1.direct_v2.defaultHeaderFields()
 ```
 
 ## base
@@ -104,6 +96,14 @@ The base endpoint.
 
 ``` swift
 let base = Endpoint.version1.feed.defaultHeaderFields()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
+let base = Endpoint.version1.friendships.defaultHeaderFields()
 ```
 
 ## followedStories
@@ -128,14 +128,6 @@ Liked media.
 
 ``` swift
 let likes = base.liked
-```
-
-## request
-
-Compute the `URLRequest`.
-
-``` swift
-var request: URLRequest?
 ```
 
 ## stories
@@ -190,6 +182,16 @@ public static func all(matching query: String) -> Endpoint
 
   - parameter query: A `String` holding reference to a valid user query.
 
+## authenticating(with:)
+
+Append `headerFields` for `secret`.
+
+``` swift
+public func authenticating(with secret: Secret) -> Endpoint
+```
+
+  - parameter secret: A valid `Secret`.
+
 ## body(\_:)
 
 Append `body`. Empty `self.body` if `nil`.
@@ -205,6 +207,68 @@ Append to `body`.
 ``` swift
 public func body(key: String, value: String?) -> Endpoint
 ```
+
+## cycleTask(\_:key:initial:next:by:onChange:)
+
+Prepare a pagination `Requester.Task`.
+
+``` swift
+func cycleTask<Response>(_ response: Response.Type, key: String = "max_id", initial: String? = nil, next: @escaping (Requester.Task.Result<Response>) -> String?, by requester: Requester = .default, onChange: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: DataMappable
+```
+
+### Parameters
+
+  - response: A `DataMappable` type.
+  - key: A `String` representing the url query item name. Defaults to `max_id`.
+  - initial: An optional `String` representing the url query item value for the first request. Defaults to `nil`.
+  - next: A block accepting a `Response` and returning the query item value for the next page. `nil` to stop paginating.
+  - requester: A `Requester`. Defaults to `.default`.
+  - onChange: A block accepting a `DataMappable` and returning the next max id value.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
+## cycleTask(decodable:key:initial:next:by:onChange:)
+
+Prepare a pagination `Requester.Task`.
+
+``` swift
+func cycleTask<Response>(decodable response: Response.Type, key: String = "max_id", initial: String? = nil, next: @escaping (Requester.Task.Result<Response>) -> String?, by requester: Requester = .default, onChange: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: Decodable
+```
+
+### Parameters
+
+  - response: A `Decodable` type.
+  - key: A `String` representing the url query item name. Defaults to `max_id`.
+  - initial: An optional `String` representing the url query item value for the first request. Defaults to `nil`.
+  - next: A block accepting a `Response` and returning the query item value for the next page. `nil` to stop paginating.
+  - requester: A `Requester`. Defaults to `.default`.
+  - onChange: A block accepting a `DataMappable` and returning the next max id value.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
+## cycleTask(key:initial:next:by:onChange:)
+
+Prepare a pagination `Requester.Task`.
+
+``` swift
+func cycleTask(key: String = "max_id", initial: String? = nil, next: @escaping (Requester.Task.Result<Response>) -> String?, by requester: Requester = .default, onChange: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task
+```
+
+### Parameters
+
+  - key: A `String` representing the url query item name. Defaults to `max_id`.
+  - initial: An optional `String` representing the url query item value for the first request. Defaults to `nil`.
+  - next: A block accepting a `Response` and returning the query item value for the next page. `nil` to stop paginating.
+  - requester: A `Requester`. Defaults to `.default`.
+  - onChange: A block accepting a `DataMappable` and returning the next max id value.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
 
 ## defaultHeaderFields()
 
@@ -286,6 +350,38 @@ public static func posts(including identifier: String) -> Endpoint
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
 
+## publish()
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Return a `Response` publisher.
+
+``` swift
+func publish() -> EndpointPublisher<Response>
+```
+
+</dd>
+</dl>
+
+## publish(response:)
+
+<dl>
+<dt><code>canImport(Combine)</code></dt>
+<dd>
+
+Return a `Response` publisher.
+
+``` swift
+func publish<Response: DataMappable>(response: Response.Type) -> EndpointPublisher<Response>
+```
+
+  - parameter response: A `DataMappable` concrete type.
+
+</dd>
+</dl>
+
 ## query(\_:)
 
 Append `queries`. Empty `self.queries` if `nil`.
@@ -300,6 +396,14 @@ Append to `queries`.
 
 ``` swift
 public func query(key: String, value: String?) -> Endpoint
+```
+
+## request()
+
+Compute the `URLRequest`.
+
+``` swift
+public func request() -> URLRequest?
 ```
 
 ## resolve(using:)
@@ -342,6 +446,59 @@ public static func tagged(with tag: String) -> Endpoint
 
   - parameter tag: A `String` holding reference to a valid *\#tag*.
 
+## task(\_:by:onComplete:)
+
+Prepare the `Requester.Task`.
+
+``` swift
+func task<Response>(_ response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: DataMappable
+```
+
+### Parameters
+
+  - response: A `DataMappable` type.
+  - requester: A `Requester`. Defaults to `.default`.
+  - onComplete: A block accepting a `DataMappable`.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
+## task(by:onComplete:)
+
+Prepare the `Requester.Task`.
+
+``` swift
+func task(by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task
+```
+
+### Parameters
+
+  - requester: A `Requester`. Defaults to `.default`.
+  - onComplete: A block accepting a `DataMappable`.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
+## task(decodable:by:onComplete:)
+
+Prepare the `Requester.Task`.
+
+``` swift
+func task<Response>(decodable response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: Decodable
+```
+
+### Parameters
+
+  - responser: A `Decodable` type.
+  - requester: A `Requester`. Defaults to `.default`.
+  - onComplete: A block accepting a `DataMappable`.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
 ## thread(matching:)
 
 A thread matching `identifier`.
@@ -357,7 +514,7 @@ public static func thread(matching identifier: String) -> Endpoint
 Append `item`.
 
 ``` swift
-public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvertible
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConvertible
 ```
 
 ## wrap(\_:)
@@ -365,5 +522,5 @@ public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvert
 Append `item`.
 
 ``` swift
-public func wrap<Item>(_ item: Item) -> Endpoint where Item: LosslessStringConvertible
+public func wrap<Item>(_ item: Item) -> Endpoint where Item: CustomStringConvertible
 ```
