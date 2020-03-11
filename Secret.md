@@ -109,20 +109,20 @@ public func encode(to encoder: Encoder) throws
 Store in `storage`.
 
 ``` swift
-@discardableResult public func store<S: Storage>(in storage: S) -> Secret
+@discardableResult public func store(in storage: Storage) -> Secret
 ```
 
-  - parameter storage: A concrete-typed value conforming to the `Storage` protocol.
+  - parameter storage: A value conforming to the `Storage` protocol.
 
 ## store(in:)
 
 Store in `storage`.
 
 ``` swift
-@discardableResult public func store(in storage: Storage) -> Secret
+@discardableResult public func store<S: Storage>(in storage: S) -> Secret
 ```
 
-  - parameter storage: A value conforming to the `Storage` protocol.
+  - parameter storage: A concrete-typed value conforming to the `Storage` protocol.
 
 ## stored(with:in:)
 
