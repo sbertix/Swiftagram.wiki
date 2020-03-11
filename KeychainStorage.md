@@ -6,7 +6,7 @@ A `struct` holding reference to all `Secret`s stored in the keychain.
 public struct KeychainStorage: Storage
 ```
 
-> Note: ` KeychainStorage` is the encoded and ready-to-use alternative to `UserDefaultsStorage`. Add https://github.com/evgenyneu/keychain-swift to your dependencies and import it to start using it.
+> Note: ` KeychainStorage` is the encoded and ready-to-use alternative to `UserDefaultsStorage`.
 
 ## Inheritance
 
