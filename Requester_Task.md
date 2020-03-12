@@ -146,9 +146,9 @@ public func pause()
 Fetch the `current` endpoint.
 
 ``` swift
-@discardableResult public func resume() -> Bool
+@discardableResult public func resume() -> Task?
 ```
 
 ### Returns
 
-`true` if there are no active tasks, `Endpoint` was valid and `requester` was not deallocated, `false` otherwise.
+`self` if there are no active tasks, `Endpoint` was valid and `requester` was not deallocated, `nil` otherwise.

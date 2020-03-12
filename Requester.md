@@ -100,14 +100,6 @@ internal init(endpoint: Endpoint, requester: Requester = .default, next: @escapi
 
 ## \`default\`
 
-A shared instance of `Requester` using `URLSession.shared`.
-
-``` swift
-let `default` = Requester()
-```
-
-## \`default\`
-
 The default implementation for `Configuration`.
 
 ``` swift
@@ -115,6 +107,14 @@ let `default` = Configuration(sessionConfiguration: .default,
                                                     requestQueue: .current,
                                                     mapQueue: .global(qos: .userInitiated),
                                                     responseQueue: .main)
+```
+
+## \`default\`
+
+A shared instance of `Requester` using `URLSession.shared`.
+
+``` swift
+let `default` = Requester()
 ```
 
 ## configuration
@@ -273,9 +273,9 @@ public func pause()
 Fetch the `current` endpoint.
 
 ``` swift
-@discardableResult public func resume() -> Bool
+@discardableResult public func resume() -> Task?
 ```
 
 ### Returns
 
-`true` if there are no active tasks, `Endpoint` was valid and `requester` was not deallocated, `false` otherwise.
+`self` if there are no active tasks, `Endpoint` was valid and `requester` was not deallocated, `nil` otherwise.

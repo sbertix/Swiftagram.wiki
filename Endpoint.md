@@ -79,7 +79,15 @@ let base = Endpoint.version1.archive.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.friendships.defaultHeaderFields()
+let base = Endpoint.version1.feed.defaultHeaderFields()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
+let base = Endpoint.version1.users.defaultHeaderFields()
 ```
 
 ## base
@@ -95,15 +103,7 @@ let base = Endpoint.version1.direct_v2.defaultHeaderFields()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.feed.defaultHeaderFields()
-```
-
-## base
-
-The base endpoint.
-
-``` swift
-let base = Endpoint.version1.users.defaultHeaderFields()
+let base = Endpoint.version1.friendships.defaultHeaderFields()
 ```
 
 ## followedStories
@@ -197,7 +197,7 @@ public func authenticating(with secret: Secret) -> Endpoint
 Append `body`. Empty `self.body` if `nil`.
 
 ``` swift
-public func body(_ body: [String: String]?) -> Endpoint
+public func body(_ body: [String: String?]?) -> Endpoint
 ```
 
 ## body(key:value:)
@@ -213,7 +213,7 @@ public func body(key: String, value: String?) -> Endpoint
 Prepare a pagination `Requester.Task`.
 
 ``` swift
-func cycleTask<Response>(_ response: Response.Type, key: String = "max_id", initial: String? = nil, next: @escaping (Requester.Task.Result<Response>) -> String?, by requester: Requester = .default, onChange: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: DataMappable
+func cycleTask<Response>(_ response: Response.Type, key: String = "max_id", initial: String? = nil, next: @escaping (Result<Response, Error>) -> String?, by requester: Requester = .default, onChange: @escaping (Result<Response, Error>) -> Void) -> Requester.Task where Response: DataMappable
 ```
 
 ### Parameters
@@ -234,7 +234,7 @@ A `Requester.Task`. You need to `resume()` it for it to start.
 Prepare a pagination `Requester.Task`.
 
 ``` swift
-func cycleTask<Response>(decodable response: Response.Type, key: String = "max_id", initial: String? = nil, next: @escaping (Requester.Task.Result<Response>) -> String?, by requester: Requester = .default, onChange: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: Decodable
+func cycleTask<Response>(decodable response: Response.Type, key: String = "max_id", initial: String? = nil, next: @escaping (Result<Response, Error>) -> String?, by requester: Requester = .default, onChange: @escaping (Result<Response, Error>) -> Void) -> Requester.Task where Response: Decodable
 ```
 
 ### Parameters
@@ -255,7 +255,7 @@ A `Requester.Task`. You need to `resume()` it for it to start.
 Prepare a pagination `Requester.Task`.
 
 ``` swift
-func cycleTask(key: String = "max_id", initial: String? = nil, next: @escaping (Requester.Task.Result<Response>) -> String?, by requester: Requester = .default, onChange: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task
+func cycleTask(key: String = "max_id", initial: String? = nil, next: @escaping (Result<Response, Error>) -> String?, by requester: Requester = .default, onChange: @escaping (Result<Response, Error>) -> Void) -> Requester.Task
 ```
 
 ### Parameters
@@ -265,6 +265,59 @@ func cycleTask(key: String = "max_id", initial: String? = nil, next: @escaping (
   - next: A block accepting a `Response` and returning the query item value for the next page. `nil` to stop paginating.
   - requester: A `Requester`. Defaults to `.default`.
   - onChange: A block accepting a `DataMappable` and returning the next max id value.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
+## debugTask(\_:by:onComplete:)
+
+Prepare the `Requester.Task`.
+
+``` swift
+func debugTask<Response>(_ response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: DataMappable
+```
+
+### Parameters
+
+  - response: A `DataMappable` type.
+  - requester: A `Requester`. Defaults to `.default`.
+  - onComplete: A block accepting a `DataMappable`.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
+## debugTask(by:onComplete:)
+
+Prepare the `Requester.Task`.
+
+``` swift
+func debugTask(by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task
+```
+
+### Parameters
+
+  - requester: A `Requester`. Defaults to `.default`.
+  - onComplete: A block accepting a `DataMappable`.
+
+### Returns
+
+A `Requester.Task`. You need to `resume()` it for it to start.
+
+## debugTask(decodable:by:onComplete:)
+
+Prepare the `Requester.Task`.
+
+``` swift
+func debugTask<Response>(decodable response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: Decodable
+```
+
+### Parameters
+
+  - responser: A `Decodable` type.
+  - requester: A `Requester`. Defaults to `.default`.
+  - onComplete: A block accepting a `DataMappable`.
 
 ### Returns
 
@@ -387,7 +440,7 @@ func publish<Response: DataMappable>(response: Response.Type) -> EndpointPublish
 Append `queries`. Empty `self.queries` if `nil`.
 
 ``` swift
-public func query(_ queries: [String: String]?) -> Endpoint
+public func query(_ queries: [String: String?]?) -> Endpoint
 ```
 
 ## query(key:value:)
@@ -451,7 +504,7 @@ public static func tagged(with tag: String) -> Endpoint
 Prepare the `Requester.Task`.
 
 ``` swift
-func task<Response>(_ response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: DataMappable
+func task<Response>(_ response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Result<Response, Error>) -> Void) -> Requester.Task where Response: DataMappable
 ```
 
 ### Parameters
@@ -469,7 +522,7 @@ A `Requester.Task`. You need to `resume()` it for it to start.
 Prepare the `Requester.Task`.
 
 ``` swift
-func task(by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task
+func task(by requester: Requester = .default, onComplete: @escaping (Result<Response, Error>) -> Void) -> Requester.Task
 ```
 
 ### Parameters
@@ -486,7 +539,7 @@ A `Requester.Task`. You need to `resume()` it for it to start.
 Prepare the `Requester.Task`.
 
 ``` swift
-func task<Response>(decodable response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Requester.Task.Result<Response>) -> Void) -> Requester.Task where Response: Decodable
+func task<Response>(decodable response: Response.Type, by requester: Requester = .default, onComplete: @escaping (Result<Response, Error>) -> Void) -> Requester.Task where Response: Decodable
 ```
 
 ### Parameters
