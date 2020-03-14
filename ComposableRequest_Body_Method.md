@@ -101,16 +101,6 @@ public func append(_ pathComponent: String) -> ComposableRequest
 
 ## body(\_:)
 
-Append to `ComposableRequest.Body.parameters`. Empty `body` if `nil`.
-
-``` swift
-public func body(_ parameters: [String: String?]?) -> ComposableRequest
-```
-
-  - parameter parameters: An optional `Dictionary` of  option`String`s.
-
-## body(\_:)
-
 Set `body`.
 
 ``` swift
@@ -118,6 +108,16 @@ public func body(_ body: ComposableRequest.Body) -> ComposableRequest
 ```
 
   - parameter body: A valid `ComposableRequest.Body`.
+
+## body(\_:)
+
+Append to `ComposableRequest.Body.parameters`. Empty `body` if `nil`.
+
+``` swift
+public func body(_ parameters: [String: String?]?) -> ComposableRequest
+```
+
+  - parameter parameters: An optional `Dictionary` of  option`String`s.
 
 ## header(\_:)
 

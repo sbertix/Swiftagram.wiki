@@ -100,14 +100,6 @@ internal init(endpoint: (Composable & Requestable), requester: Requester = .defa
 
 ## \`default\`
 
-A shared instance of `Requester` using `URLSession.shared`.
-
-``` swift
-let `default` = Requester()
-```
-
-## \`default\`
-
 The default implementation for `Configuration`.
 
 ``` swift
@@ -115,6 +107,14 @@ let `default` = Configuration(sessionConfiguration: .default,
                                                     requestQueue: .current,
                                                     mapQueue: .global(qos: .userInitiated),
                                                     responseQueue: .main)
+```
+
+## \`default\`
+
+A shared instance of `Requester` using `URLSession.shared`.
+
+``` swift
+let `default` = Requester()
 ```
 
 ## configuration

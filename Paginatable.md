@@ -78,14 +78,14 @@ An `Expected` value.
 Wrap in `Pagination`.
 
 ``` swift
-func paginating(key: String = "max_id", initial: String? = nil, next: @escaping (Result<Response, Error>) -> String? = { try? $0.get().nextMaxId.string() }) -> Paginated<Self, Response>
+func paginating(key: String = "max_id", initial: String? = nil, next: @escaping (Result<Response, Error>) -> String?) -> Paginated<Self, Response>
 ```
 
 ### Parameters
 
   - key: The `name` of the `URLQueryItem` used for paginating. Defaults to `max_id`.
   - initial: The inital `value` of the `URLQueryItem` used for paginating. Defaults to `nil`.
-  - next: The next `value` of the `URLQueryItem` user for paginating, based on the last `Response`. Defaults to `.nextMaxId.string()`.
+  - next: The next `value` of the `URLQueryItem` user for paginating, based on the last `Response`.
 
 ### Returns
 
@@ -96,14 +96,14 @@ A `Pagination` item.
 Wrap in `Pagination`.
 
 ``` swift
-func paginating(key: String = "max_id", initial: String? = nil, next: @escaping (Result<Response, Error>) -> String?) -> Paginated<Self, Response>
+func paginating(key: String = "max_id", initial: String? = nil, next: @escaping (Result<Response, Error>) -> String? = { try? $0.get().nextMaxId.string() }) -> Paginated<Self, Response>
 ```
 
 ### Parameters
 
   - key: The `name` of the `URLQueryItem` used for paginating. Defaults to `max_id`.
   - initial: The inital `value` of the `URLQueryItem` used for paginating. Defaults to `nil`.
-  - next: The next `value` of the `URLQueryItem` user for paginating, based on the last `Response`.
+  - next: The next `value` of the `URLQueryItem` user for paginating, based on the last `Response`. Defaults to `.nextMaxId.string()`.
 
 ### Returns
 

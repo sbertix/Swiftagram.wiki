@@ -24,16 +24,6 @@ func append(_ pathComponent: String) -> Self
 
 ## body(\_:)
 
-Set `body`.
-
-``` swift
-func body(_ body: ComposableRequest.Body) -> Self
-```
-
-  - parameter body: A valid `ComposableRequest.Body`.
-
-## body(\_:)
-
 Append to `ComposableRequest.Body.parameters`. Empty `body` if `nil`.
 
 ``` swift
@@ -41,6 +31,16 @@ func body(_ parameters: [String: String?]?) -> Self
 ```
 
   - parameter parameters: An optional `Dictionary` of  option`String`s.
+
+## body(\_:)
+
+Set `body`.
+
+``` swift
+func body(_ body: ComposableRequest.Body) -> Self
+```
+
+  - parameter body: A valid `ComposableRequest.Body`.
 
 ## header(\_:)
 

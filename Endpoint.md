@@ -17,31 +17,15 @@ public struct Endpoint
 The base endpoint.
 
 ``` swift
+let base = Endpoint.version1.discover.defaultHeader().locked()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
 let base = Endpoint.version1.media.defaultHeader().locked()
-```
-
-## base
-
-The base endpoint.
-
-``` swift
-let base = Endpoint.version1.friendships.defaultHeader().locked()
-```
-
-## base
-
-The base endpoint.
-
-``` swift
-let base = Endpoint.version1.direct_v2.defaultHeader().locked()
-```
-
-## base
-
-The base endpoint.
-
-``` swift
-let base = Endpoint.version1.archive.defaultHeader().locked()
 ```
 
 ## base
@@ -65,7 +49,23 @@ let base = Endpoint.version1.feed.defaultHeader().locked()
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.discover.defaultHeader().locked()
+let base = Endpoint.version1.friendships.defaultHeader().locked()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
+let base = Endpoint.version1.archive.defaultHeader().locked()
+```
+
+## base
+
+The base endpoint.
+
+``` swift
+let base = Endpoint.version1.direct_v2.defaultHeader().locked()
 ```
 
 ## blocked
@@ -264,16 +264,6 @@ public static func stories(by identifier: String) -> Paginated<Locked<Composable
 
 ## summary(for:)
 
-A user matching `identifier`'s info.
-
-``` swift
-public static func summary(for identifier: String) -> Locked<ComposableRequest>
-```
-
-  - parameter identifier: A `String` holding reference to a valid user identifier.
-
-## summary(for:)
-
 A media matching `identifier`'s info.
 
 ``` swift
@@ -281,6 +271,16 @@ public static func summary(for identifier: String) -> Locked<ComposableRequest>
 ```
 
   - parameter identifier: A `String` holding reference to a valid media identifier.
+
+## summary(for:)
+
+A user matching `identifier`'s info.
+
+``` swift
+public static func summary(for identifier: String) -> Locked<ComposableRequest>
+```
+
+  - parameter identifier: A `String` holding reference to a valid user identifier.
 
 ## tagged(with:)
 
