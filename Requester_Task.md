@@ -35,12 +35,12 @@ public typealias Result<Data> = Swift.Result<Response<Data>, Swift.Error>
 Init.
 
 ``` swift
-internal init(endpoint: Endpoint, requester: Requester = .default, next: @escaping (Result<Data>) -> Endpoint?)
+internal init(endpoint: (Composable & Requestable), requester: Requester = .default, next: @escaping (Result<Data>) -> (Composable & Requestable)?)
 ```
 
 ### Parameters
 
-  - endpoint: The originating `Endpoint`.
+  - endpoint: The originating `ComposableRequest`.
   - requester: A valid `Requester`. Defaults to `.default`.
   - next: A block outputting the last response and requesting the following `Endpoint`. `nil` to stop.
 
@@ -51,7 +51,7 @@ internal init(endpoint: Endpoint, requester: Requester = .default, next: @escapi
 The current `Endpoint`.
 
 ``` swift
-var current: Endpoint?
+var current: (Composable & Requestable)?
 ```
 
 ## identifier
@@ -67,7 +67,7 @@ var identifier = UUID().uuidString
 A block requesting the next `Endpoint`.
 
 ``` swift
-var next: (Result<Data>) -> Endpoint?
+var next: (Result<Data>) -> (Composable & Requestable)?
 ```
 
 ## originating
@@ -75,7 +75,7 @@ var next: (Result<Data>) -> Endpoint?
 The originating `Endpoint`.
 
 ``` swift
-let originating: Endpoint
+let originating: Composable & Requestable
 ```
 
 ## requester

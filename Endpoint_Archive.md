@@ -13,7 +13,7 @@ struct Archive
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.archive.defaultHeaderFields()
+let base = Endpoint.version1.archive.defaultHeader().locked()
 ```
 
 ## stories
@@ -21,5 +21,5 @@ let base = Endpoint.version1.archive.defaultHeaderFields()
 Archived stories.
 
 ``` swift
-let stories = base.reel.day_shells
+let stories = base.reel.day_shells.paginating()
 ```

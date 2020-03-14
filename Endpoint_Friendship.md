@@ -13,7 +13,7 @@ struct Friendship
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.friendships.defaultHeaderFields()
+let base = Endpoint.version1.friendships.defaultHeader().locked()
 ```
 
 ## Methods
@@ -23,7 +23,7 @@ let base = Endpoint.version1.friendships.defaultHeaderFields()
 A list of users followed by the user matching `identifier`.
 
 ``` swift
-public static func followed(by identifier: String) -> Endpoint
+public static func followed(by identifier: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
@@ -35,7 +35,7 @@ public static func followed(by identifier: String) -> Endpoint
 A list of users following the user matching `identifier`.
 
 ``` swift
-public static func following(_ identifier: String) -> Endpoint
+public static func following(_ identifier: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
@@ -47,7 +47,7 @@ public static func following(_ identifier: String) -> Endpoint
 The current friendship status between the authenticated user and the one matching `identifier`.
 
 ``` swift
-public static func friendship(with identifier: String) -> Endpoint
+public static func friendship(with identifier: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter identifier: A `String` holding reference to a valid user identifier.

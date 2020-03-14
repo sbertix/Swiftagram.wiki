@@ -13,7 +13,7 @@ struct Feed
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.feed.defaultHeaderFields()
+let base = Endpoint.version1.feed.defaultHeader().locked()
 ```
 
 ## followedStories
@@ -29,7 +29,7 @@ let followedStories = base.reels_tray
 Liked media.
 
 ``` swift
-let likes = base.liked
+let likes = base.liked.paginating()
 ```
 
 ## timeline
@@ -37,7 +37,7 @@ let likes = base.liked
 Timeline.
 
 ``` swift
-let timeline = base.timeline
+let timeline = base.timeline.paginating()
 ```
 
 ## Methods
@@ -47,7 +47,7 @@ let timeline = base.timeline
 All posts for user matching `identifier`.
 
 ``` swift
-public static func posts(by identifier: String) -> Endpoint
+public static func posts(by identifier: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
@@ -57,7 +57,7 @@ public static func posts(by identifier: String) -> Endpoint
 All posts a user matching `identifier` is tagged in.
 
 ``` swift
-public static func posts(including identifier: String) -> Endpoint
+public static func posts(including identifier: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
@@ -67,7 +67,7 @@ public static func posts(including identifier: String) -> Endpoint
 All available stories for user matching `identifier`.
 
 ``` swift
-public static func stories(by identifier: String) -> Endpoint
+public static func stories(by identifier: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter identifier: A `String` holding reference to a valid user identifier.
@@ -77,7 +77,7 @@ public static func stories(by identifier: String) -> Endpoint
 All media matching `tag`.
 
 ``` swift
-public static func tagged(with tag: String) -> Endpoint
+public static func tagged(with tag: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter tag: A `String` holding reference to a valid *\#tag*.

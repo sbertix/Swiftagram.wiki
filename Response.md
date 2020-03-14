@@ -122,10 +122,10 @@ public func int() -> Int?
 
 ## process(data:)
 
-Accept `data` and returns an element of `Response`.
+Accept `data` and returns it.
 
 ``` swift
-public static func process(data: Data) -> Response
+public static func process(data: Data) -> Data
 ```
 
   - parameter data: Some `Data`.
@@ -142,10 +142,10 @@ public static func process(data: Data) -> String
 
 ## process(data:)
 
-Accept `data` and returns it.
+Accept `data` and returns an element of `Response`.
 
 ``` swift
-public static func process(data: Data) -> Data
+public static func process(data: Data) -> Response
 ```
 
   - parameter data: Some `Data`.

@@ -13,7 +13,15 @@ struct Direct
 The base endpoint.
 
 ``` swift
-let base = Endpoint.version1.direct_v2.defaultHeaderFields()
+let base = Endpoint.version1.direct_v2.defaultHeader().locked()
+```
+
+## rankedRecipients
+
+Top ranked recipients.
+
+``` swift
+let rankedRecipients = base.ranked_recipients
 ```
 
 ## threads
@@ -21,7 +29,7 @@ let base = Endpoint.version1.direct_v2.defaultHeaderFields()
 All threads.
 
 ``` swift
-let threads = base.reel.inbox
+let threads = base.inbox.paginating(key: "cursor", initial: nil) { try? $0.get().oldestCursor.string() }
 ```
 
 ## Methods
@@ -31,7 +39,7 @@ let threads = base.reel.inbox
 A thread matching `identifier`.
 
 ``` swift
-public static func thread(matching identifier: String) -> Endpoint
+public static func thread(matching identifier: String) -> Paginated<Locked<ComposableRequest>, Response>
 ```
 
   - parameter identifier: A `String` holding reference to a valid thread identifier.
