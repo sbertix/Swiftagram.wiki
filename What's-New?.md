@@ -1,0 +1,6 @@
+## 1.1.0
+- All the client logics and mechanics are now implemented by a separate library called [`ComposableRequest`](https://github.com/sbertix/ComposableRequest).
+- `Paginated` tasks now have a completion block (`onComplete`).
+- `Paginated` `Combine` `Publisher`s allow for pagination (and `publishOnce()` has been removed: call `publish().first()` instead), and custom `Requester`s.
+
+- New [documentation](https://sbertix.github.io/Swiftagram).
