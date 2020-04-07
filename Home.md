@@ -1,4 +1,6 @@
 # What's new
+### 1.2.1
+- Added new `Endpoint`s related to user interaction.
 
 ### 1.2.0
 - Changed `Package.swift` dependencies `Version` to only consider minors and patches.  
