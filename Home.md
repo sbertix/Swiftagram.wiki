@@ -1,4 +1,8 @@
 # What's new
+### 2.0.0
+- Added new `Endpoint`s requiring encoding.
+- Conform to [**ComposableRequest**](https://github.com/sbertix/ComposableRequest) `3.0`.
+
 ### 1.2.1
 - Added new `Endpoint`s related to user interaction.
 
